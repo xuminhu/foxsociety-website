@@ -24,6 +24,7 @@ jobs:
       run: hugo --minify
       
     - name: Deploy to Tencent COS
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
       uses: zkqiang/tencent-cos-action@master
       with:
         args: delete -r -f / && upload -r ./public/ /
